@@ -2,6 +2,8 @@
 
 一个可本地运行、支持 OpenAI 兼容中转 API 的无限创作画布。画布数据保存在浏览器 `localStorage`，API Key 只保存在当前浏览器会话，不会写入导出的 JSON。
 
+视觉为 Google Material 3 风格（见 `DESIGN.md`）：浅色默认、Google 蓝单主色、无渐变、无装饰。
+
 ## 本地运行
 
 ```bash
@@ -51,4 +53,4 @@ RELAY_BASE_URL=https://api.example.com/v1 RELAY_API_KEY=sk-xxx npm run dev
 - 模型列表识别
 - 本地自动保存、撤销/重做
 - 工作区 JSON 导入/导出
-- 深色/浅色主题和响应式设置面板
+- 深色/浅色主题（首次打开跟随系统偏好）

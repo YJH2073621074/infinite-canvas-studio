@@ -187,7 +187,13 @@ function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [imagePreview, setImagePreview] = useState(null);
   const [nodeMeasurements, setNodeMeasurements] = useState({});
-  const [light, setLight] = useState(false);
+  // Google 风格默认浅色；首次打开跟随系统深色偏好，之后用右上角开关切换。
+  const [light, setLight] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return !window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    return true;
+  });
   const [toast, setToast] = useState('');
   const [savedAt, setSavedAt] = useState('已保存到本地');
   const [history, setHistory] = useState([]);
@@ -594,7 +600,7 @@ function App() {
   const resetView = () => setCamera({ x: -190, y: -70, zoom: 0.86 });
 
   return (
-    <main className={light ? 'app light' : 'app'}>
+    <main className={light ? 'app' : 'app dark'}>
       <section
         className="canvas"
         ref={canvasRef}
@@ -648,7 +654,7 @@ function App() {
         <div className="brand-mark"><Zap size={18} fill="currentColor" /></div>
         <div>
           <strong>星流画布</strong>
-          <span>未命名项目 · {savedAt}</span>
+          <span>未命名项目 · {nodes.length} 个节点 · {savedAt}</span>
         </div>
       </header>
 
@@ -963,7 +969,7 @@ function SettingsModal({ settings, onChange, onClose, onToast }) {
         <div className="security-note"><Save size={16} /><span><strong>本地代理保护：</strong>请求先发送到本机 Vite 服务，再转发给你的中转地址；导出的画布文件不会包含 API Key。</span></div>
 
         <div className="settings-section">
-          <div className="section-title"><span>01</span><div><strong>线路信息</strong><small>填写你的中转站或自建网关</small></div></div>
+          <div className="section-title"><div><strong>线路信息</strong><small>填写你的中转站或自建网关</small></div></div>
           <div className="form-grid">
             <label className="full-field"><span>请求地址</span><input value={settings.baseUrl} onChange={(e) => patch('baseUrl', e.target.value)} placeholder="https://api.example.com/v1" /></label>
             <label className="full-field">
